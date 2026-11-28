@@ -28,8 +28,9 @@ export function AuthorAvatar({ author, size = "lg", className }: AuthorAvatarPro
     return (
       <div
         className={cn(
-          "rounded-full overflow-hidden flex-shrink-0 border",
+          "rounded-full overflow-hidden flex-shrink-0 border flex items-center justify-center",
           sizeStyles[size],
+          iconPadding[size],
           className
         )}
         style={{
@@ -37,7 +38,7 @@ export function AuthorAvatar({ author, size = "lg", className }: AuthorAvatarPro
           borderColor: "rgba(0,229,255,0.25)",
         }}
       >
-        <div className={cn("relative w-full h-full", iconPadding[size])}>
+        <div className="relative w-full h-full">
           <Image
             src="/SyncOrigin_Icon.png"
             alt="SyncOrigins"
