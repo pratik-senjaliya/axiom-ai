@@ -45,6 +45,29 @@ export default defineType({
         ],
       },
     }),
+    defineArrayMember({
+      name: 'blogImage',
+      title: 'Image',
+      type: 'image',
+      options: { hotspot: true },
+      description:
+        'Inline image shown between paragraphs. Recommended width: 1600 px or more. Format: JPG or WebP (PNG for screenshots/diagrams).',
+      fields: [
+        {
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative Text',
+          description: 'Describe the image for SEO and accessibility (required).',
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: 'caption',
+          type: 'string',
+          title: 'Caption',
+          description: 'Optional text shown under the image.',
+        },
+      ],
+    }),
     defineArrayMember({ type: 'htmlTable' }),
   ],
   components: {

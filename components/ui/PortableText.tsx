@@ -2,6 +2,7 @@ import { PortableText as PortableTextReact } from '@portabletext/react'
 import Link from 'next/link'
 import { HtmlTable } from '@/components/ui/HtmlTable'
 import { areCaseStudiesListed } from '@/lib/content-visibility'
+import { blogDetailImageUrl } from '@/lib/sanity/image'
 
 interface PortableTextProps {
     value: any
@@ -160,6 +161,24 @@ const components = {
         number: ({ children }: any) => <ol className="list-decimal list-outside ml-5 mb-3 space-y-1.5 leading-relaxed">{children}</ol>,
     },
     types: {
+        blogImage: ({ value }: any) => {
+            const src = blogDetailImageUrl(value)
+            if (!src) return null
+            return (
+                <figure className="my-8">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={src}
+                        alt={value.alt || ''}
+                        loading="lazy"
+                        className="w-full h-auto rounded-xl border border-neutral-200"
+                    />
+                    {value.caption && (
+                        <figcaption className="mt-2 text-sm text-center text-neutral-500">{value.caption}</figcaption>
+                    )}
+                </figure>
+            )
+        },
         htmlTable: ({ value }: any) => <HtmlTable value={value} />,
         blogTable: ({ value }: any) => <HtmlTable value={{ html: serializeLegacyTable(value) }} />,
     },
